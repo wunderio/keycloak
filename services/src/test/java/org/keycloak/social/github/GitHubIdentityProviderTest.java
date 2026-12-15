@@ -172,7 +172,7 @@ public class GitHubIdentityProviderTest {
         config.getConfig().put(GitHubIdentityProvider.ORGANIZATIONS_KEY, "my-org, another-org");
         StubbedGitHubIdentityProvider idp = new StubbedGitHubIdentityProvider(config, false);
 
-        assertThrows(ErrorResponseException.class, () -> idp.exchangeExternalTokenV1Impl(null, subjectToken("token")));
+        assertThrows(ErrorResponseException.class, () -> idp.exchangeExternalImpl(null, subjectToken("token")));
         assertEquals(List.of("my-org", "another-org"), idp.checkedOrganizations);
     }
 
@@ -182,7 +182,7 @@ public class GitHubIdentityProviderTest {
         config.getConfig().put(GitHubIdentityProvider.ORGANIZATIONS_KEY, "my-org");
         StubbedGitHubIdentityProvider idp = new StubbedGitHubIdentityProvider(config, true);
 
-        BrokeredIdentityContext user = idp.exchangeExternalTokenV1Impl(null, subjectToken("token"));
+        BrokeredIdentityContext user = idp.exchangeExternalImpl(null, subjectToken("token"));
         assertSame(idp.user, user);
         assertEquals(List.of("my-org"), idp.checkedOrganizations);
     }
@@ -191,7 +191,7 @@ public class GitHubIdentityProviderTest {
     public void testTokenExchangeV1WithoutOrganizationsSkipsMembershipCheck() {
         StubbedGitHubIdentityProvider idp = new StubbedGitHubIdentityProvider(new OAuth2IdentityProviderConfig(), false);
 
-        BrokeredIdentityContext user = idp.exchangeExternalTokenV1Impl(null, subjectToken("token"));
+        BrokeredIdentityContext user = idp.exchangeExternalImpl(null, subjectToken("token"));
         assertSame(idp.user, user);
         assertEquals(List.of(), idp.checkedOrganizations);
     }
