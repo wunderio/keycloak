@@ -25,8 +25,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Set;
 
-import org.jboss.logging.Logger;
-
 import org.keycloak.models.IdentityProviderMapperModel;
 import org.keycloak.models.IdentityProviderSyncMode;
 import org.keycloak.models.KeycloakSession;
@@ -35,6 +33,8 @@ import org.keycloak.models.RealmModel;
 import org.keycloak.models.UserModel;
 import org.keycloak.provider.ProviderConfigProperty;
 import org.keycloak.storage.ReadOnlyException;
+
+import org.jboss.logging.Logger;
 
 /**
  * Rewrites the brokered email from an alias domain to one canonical domain before the first broker login flow runs,
